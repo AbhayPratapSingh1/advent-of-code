@@ -103,7 +103,9 @@ const getFuelFromOre = (formulas, leftOre) => {
   let fuel = 0;
   let ores = 1;
   while (left > 0 && ores !== 0) {
+
     [ores] = createResourse("FUEL", currentResources, formulas);
+    if ((left / 1000) % 1000 === 0)    console.log({left})
     left -= ores;
     fuel++;
   }
@@ -122,6 +124,9 @@ const findRequired = (formulas, total) => {
 
     left -= ores;
     fuel++;
+    if (Math.floor(left / 100000) % 1000 === 0){
+      console.log({left})
+    }
   } while (left > 0 && ores !== 0 && !(isAllExhausted(currentResources)));
 
   const used = total - left;
@@ -139,6 +144,6 @@ const findRequired = (formulas, total) => {
 
 const totalOre = 1000000000000;
 
-const requirements = parse(inputs.large3);
+const requirements = parse(inputs.final);
 
 console.log(findRequired(requirements, totalOre));
